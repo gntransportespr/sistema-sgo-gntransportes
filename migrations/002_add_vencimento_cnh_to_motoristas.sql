@@ -1,0 +1,1 @@
+ALTER TABLE motoristas ADD COLUMN datavencimento_cnh TEXT NOT NULL DEFAULT '1970-01-01';

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Sistema de Dados</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <nav>
+        <div class="dropdown">
+            <button id="botaoCadastros"class ="botaoDropdown"> Cadastrar </button>
+            <ul class="listaDropdown">
+                <li><a href="#" role="button">Adicionar Veiculo</a></li>
+                <li><a href="#" role="button">Adicionar Motorista</a></li>
+                <li><a href="#" role="button">Adicionar Viagem</a></li>
+                <li><a href="#" role="button">Adicionar Pneu</a></li>
+                <li><a id="linkGerenciarClientes" href="#">Gerenciar Clientes</a></li>
+                <li><a href="#" role="button">Admin</a></li>
+            </ul>
+        </div>
+        <div class="dropdown">
+            <button id="botaoRelatorios"class ="botaoDropdown"> Visualizar </button>
+            <ul class="listaDropdown">
+                <li><a href="#" role="button">Viagens por Período</a></li>
+                <li><a href="#" role="button">Consumo por Veículo</a></li>
+                <li><a href="#" role="button">Motoristas Ativos</a></li>
+                <li><a href="#" role="button">Outros</a></li>
+            </ul>
+        </div>
+        <div class="dropdown">
+            <button class="botaoDropdown">Configurações</button>
+            <ul class="listaDropdown">
+                <li><a id="linkGerenciarPneus" href="#">Gerenciar Pneus</a></li>
+                <li><a id="linkGerenciarModelos" href="#">Gerenciar Modelos de Pneu</a></li>
+            </ul>
+        </div>
+        <div class="dropdown">
+            <button class="botaoDropdown">Operações</button>
+            <ul class="listaDropdown">
+                <li><a id="linkOficina" href="#">Oficina / Montagem de Pneus</a></li>
+                <li><a id="linkAbastecimento" href="#">Lançar Abastecimento</a></li>
+            </ul>
+        </div>
+        <div class="dropdown">
+            <button class="botaoDropdown">Relatórios ▾</button>
+            <ul class="listaDropdown">
+                <li><a id="linkAnaliseConsumo" href="#">Análise de Consumo</a></li>
+            </ul>
+        </div>
+       
+
+    </nav>
+    <header>
+        <h1>🚛 SGO - GN Transporte e Logística 🚛</h1>
+    </header>
+
+    <main>
+        <div class="busca-container">
+            <input type="search" id="campoBusca" placeholder="🔎 Buscar por placa, nome, destino...">
+        </div>
+        <div id="dados-container">
+            <p>Carregando dados da base...</p>
+        </div>
+    </main>
+    <div id="modelos-pneu-container" style="display: none; max-width: 900px; margin: 30px auto; padding: 20px;">
+        <header style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ff8c00; padding-bottom: 10px; margin-bottom: 20px;">
+            <h1>📚 Biblioteca de Modelos de Pneu</h1>
+            <button id="botaoVoltarPrincipal" class="botao-cancelar">Voltar</button>
+        </header>
+        <button id="botaoNovoModeloPneu" class="botao-salvar" style="margin-bottom: 20px;">Novo Modelo</button>
+
+        <div id="lista-modelos-pneu"></div>
+    </div>
+    </div> <div id="oficina-container" style="display: none; max-width: 900px; margin: 30px auto; padding: 20px;">
+    <header style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ff8c00; padding-bottom: 10px; margin-bottom: 20px;">
+        <h1>🛠️ Oficina Virtual - Montagem de Pneus</h1>
+        <button id="botaoVoltarDaOficina" class="botao-cancelar">Voltar</button>
+    </header>
+
+    <div class="grupo-form">
+        <label for="selecaoVeiculoOficina">Selecione o Veículo:</label>
+        <select id="selecaoVeiculoOficina" class="select-estilizado">
+            <option value="">-- Escolha um veículo --</option>
+        </select>
+    </div>
+    
+    <div id="layoutVeiculoOficina" class="layout-veiculo"></div>
+</div>
+
+    <div id="fundoModal" class="fundo-modal">
+        <div class="modal">
+            <header class="modal-header">
+                <h2 id="modalTitulo">Adicionar Novo Item</h2>
+                <button id="botaoFecharModal" class="botao-fechar-modal">&times;</button>
+            </header>
+            <form id="formModal">
+                <div id="camposFormulario" class="modal-body"></div>
+                <footer class="modal-footer">
+                    <button type="submit" class="botao-salvar">Salvar</button>
+                </footer>
+            </form>
+        </div>
+    </div>
+
+    <div id="fundoModalConfirmacao" class="fundo-modal">
+        <div class="modal-confirmacao">
+            <p id="mensagemConfirmacao">Tem certeza que quer fazer isso?</p>
+            <div class="botoes-confirmacao">
+                <button id="botaoConfirmarAcao" class="botao-confirmar">Sim</button>
+                <button id="botaoCancelarAcao" class="botao-cancelar">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="fundoModalArsenal" class="fundo-modal" style="align-items: flex-start; padding-top: 5%;">
+    <div class="modal" style="width: 90%; max-width: 700px;">
+        <header class="modal-header">
+            <h2>Selecione um Pneu do Estoque</h2>
+            <button id="botaoFecharArsenal" class="botao-fechar-modal">&times;</button>
+        </header>
+        <div class="modal-body">
+            <div id="listaPneusEstoque">Carregando pneus...</div>
+        </div>
+    </div>
+    </div>
+
+    <div id="fundoModalDesmontagem" class="fundo-modal">
+    <div class="modal">
+        <header class="modal-header">
+            <h2>Desmontar Pneu</h2>
+            <button id="botaoFecharDesmontagem" class="botao-fechar-modal">&times;</button>
+        </header>
+        <div class="modal-body">
+            <div id="infoPneuDesmontagem" style="margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #4f4f4f;">
+                </div>
+            <form id="formDesmontagem">
+            <div class="grupo-form">
+                <label for="motivoDesmontagem">Motivo da Desmontagem</label>
+                <select id="motivoDesmontagem" class="select-estilizado" required>
+                <option value="descarte_fim_vida">Fim da Vida Útil (Descarte)</option>
+                <option value="descarte_dano">Dano Acidental (Descarte)</option>
+                <option value="recape">Enviar para Recape</option> </select>
+            </div>
+            <div id="custoRecapeContainer" class="grupo-form" style="display: none;">
+            <label for="valorRecape">Custo do Recape (R$)</label>
+            <input type="number" id="valorRecape" name="valorRecape" step="0.01">
+            </div>
+            <footer class="modal-footer" style="margin-top: 20px;">
+            <button type="submit" class="botao-confirmar">Confirmar Desmontagem</button>
+            </footer>
+            </form>
+        </div>
+    </div>
+    </div>
+
+    <div id="pneus-container" style="display: none; max-width: 1000px; margin: 30px auto; padding: 20px;">
+    <header style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ff8c00; padding-bottom: 10px; margin-bottom: 20px;">
+        <h1> Situação dos Pneus</h1>
+        <button id="botaoVoltarDoQG" class="botao-cancelar">Voltar</button>
+    </header>
+    
+    <div class="abas-pneus">
+        <div class="aba">
+            <h3>Em Estoque</h3>
+            <div id="lista-pneus-estoque-qg" class="lista-qg"></div>
+        </div>
+        <div class="aba">
+            <h3>Em Uso</h3>
+            <div id="lista-pneus-em-uso-qg" class="lista-qg"></div>
+        </div>
+        <div class="aba">
+            <h3>Reformando</h3>
+            <div id="lista-pneus-reformando-qg" class="lista-qg"></div>
+        </div>
+    </div>
+    </div>
+
+    <div id="clientes-container" style="display: none; max-width: 900px; margin: 30px auto; padding: 20px;">
+    <header style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ff8c00; padding-bottom: 10px; margin-bottom: 20px;">
+        <h1>👥 Gerenciamento de Clientes</h1>
+        <button id="botaoVoltarDosClientes" class="botao-cancelar">Voltar</button>
+    </header>
+    <button id="botaoNovoCliente" class="botao-salvar" style="margin-bottom: 20px;">+ Novo Cliente</button>
+    
+    <div id="lista-clientes"></div>
+    </div>
+    <div id="fundoModalFinalizarViagem" class="fundo-modal">
+    <div class="modal">
+        <header class="modal-header">
+            <h2>Finalizar Viagem</h2>
+            <button id="botaoFecharFinalizar" class="botao-fechar-modal">&times;</button>
+        </header>
+        <form id="formFinalizarViagem" class="modal-body">
+            <input type="hidden" name="viagemId">
+            <div class="grupo-form">
+                <label for="km_final">KM Final (do Odômetro)</label>
+                <input type="number" id="km_final_input" name="km_final" required>
+            </div>
+            <div class="grupo-form">
+                <label for="data_chegada">Data de Chegada</label>
+                <input type="date" id="data_chegada_input" name="data_chegada" required>
+            </div>
+            <footer class="modal-footer"><button type="submit" class="botao-salvar">Confirmar Finalização</button></footer>
+        </form>
+    </div>
+    </div>
+
+    <div id="fundoModalRota" class="fundo-modal">
+    <div class="modal" style="max-width: 800px;">
+        <header class="modal-header">
+            <h2>Briefing da Rota</h2>
+            <button id="botaoFecharRota" class="botao-fechar-modal">&times;</button>
+        </header>
+        <div class="modal-body">
+            <div id="mapaRota" style="height: 400px; width: 100%; border-radius: 5px;"></div>
+            <div id="infoRota" style="text-align: center; font-size: 1.2em; margin-top: 15px; color: #ff8c00;"></div>
+        </div>
+        <footer class="modal-footer">
+            <button id="botaoCancelarRota" class="botao-cancelar">Cancelar</button>
+            <button id="botaoConfirmarRota" class="botao-salvar">Confirmar e Usar Rota</button>
+        </footer>
+    </div>
+    </div>
+
+    <div id="abastecimento-container" style="display: none; max-width: 900px; margin: 30px auto; padding: 20px;">
+    <header style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ff8c00; padding-bottom: 10px; margin-bottom: 20px;">
+        <h1>⛽ Lançamento de Abastecimentos</h1>
+        <button id="botaoVoltarDoAbastecimento" class="botao-cancelar">Voltar</button>
+    </header>
+    <button id="botaoNovoAbastecimento" class="botao-salvar" style="margin-bottom: 20px;">+ Novo Lançamento</button>
+    
+    <div id="lista-abastecimentos"></div>
+    </div>
+    <div id="relatorio-consumo-container" style="display: none; max-width: 900px; margin: 30px auto; padding: 20px;">
+    <header style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ff8c00; padding-bottom: 10px; margin-bottom: 20px;">
+        <h1>🧠 Análise de Consumo (IA)</h1>
+        <button id="botaoVoltarDoRelatorio" class="botao-cancelar">Voltar</button>
+    </header>
+    <div class="painel-filtros">
+        <div class="grupo-form">
+            <label for="filtroVeiculoRelatorio">Filtrar por Veículo:</label>
+            <select id="filtroVeiculoRelatorio" class="select-estilizado">
+                <option value="todos">-- Todos os Veículos --</option>
+            </select>
+        </div>
+        <button id="botaoFiltrarRelatorio" class="botao-salvar">Analisar</button>
+    </div>
+    
+    <div id="lista-relatorio-consumo"></div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

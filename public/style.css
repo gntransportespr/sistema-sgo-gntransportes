@@ -1,0 +1,815 @@
+/* public/estilo.css */
+
+/* Estilo geral da página */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #2c2c2c;
+    color: #f0f0f0;
+    margin: 0;
+    padding: 0;
+}
+
+/* Estilo da barra de navegação */
+nav {
+    background-color: #1e1e1e;
+    padding: 10px 20px;
+    border-bottom: 2px solid #ff8c00;
+}
+
+/* Botão do menu */
+.botaoDropdown {
+    background-color: #ff8c00;
+    color: white;
+    padding: 10px 15px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.botaoDropdown:hover {
+    background-color: #e67e00;
+}
+/* Container do dropdown. Essencial para o posicionamento da lista */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* ======== A MÁGICA DA ANIMAÇÃO ACONTECE AQUI ======== */
+
+/* A lista do menu dropdown - ESTADO ESCONDIDO */
+.listaDropdown {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out, visibility 0.3s;
+    position: absolute;
+    background-color: #3a3a3a;
+    min-width: 180px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.5);
+    z-index: 1;
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: 1px solid #4f4f4f;
+}
+
+/* CLASSE MÁGICA: ESTADO VISÍVEL */
+/* Trocamos .menu-lista.mostrar por .listaMenu.mostrar */
+.listaDropdown.mostrar {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Itens da lista (os links) */
+.listaDropdown li a {
+    color: #f0f0f0;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    transition: background-color 0.2s ease;
+}
+
+.listaDropdown li a:hover {
+    background-color: #4f4f4f;
+}.listaMenu {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out, visibility 0.3s;
+    position: absolute;
+    background-color: #3a3a3a;
+    min-width: 180px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.5);
+    z-index: 1;
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: 1px solid #4f4f4f;
+}
+
+/* CLASSE MÁGICA: ESTADO VISÍVEL */
+/* Trocamos .menu-lista.mostrar por .listaMenu.mostrar */
+.listaMenu.mostrar {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Itens da lista (os links) */
+.listaMenu li a {
+    color: #f0f0f0;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    transition: background-color 0.2s ease;
+}
+
+.listaMenu li a:hover {
+    background-color: #4f4f4f;
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+h1 {
+    color: #ff8c00;
+    border-bottom: 2px solid #ff8c00;
+    display: inline-block;
+    padding-bottom: 10px;
+}
+h2 {
+    margin-top: 0;
+    margin-bottom: 5px;
+    color: #ffffff;
+    
+    /* ======== A "MIRA FLEX" COMEÇA AQUI ======== */
+    white-space: nowrap;      /* Impede o texto de quebrar a linha */
+    overflow: hidden;         /* Esconde o que não cabe no espaço */
+    /*text-overflow: ellipsis;  /* Adiciona os "..." no final */
+    max-width: 90%;           /* Garante um espacinho para os botões */
+}
+
+#dados-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: #3a3a3a;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+.item {
+    background-color: #4f4f4f;
+    border-left: 5px solid #ff8c00;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+.item h2 {
+    margin-top: 0;
+    margin-bottom: 5px;
+    color: #ffffff;
+}
+
+.item p {
+    margin: 0;
+    margin-right: 10%;
+    color: #cccccc;
+    
+}
+
+/* ESTILIZAÇÃO ABA CADASTROS*/ 
+/* O fundo escurecido que cobre a tela */
+.fundo-modal {
+    display: none; /* Começa escondido */
+    align-items: center;
+    justify-content: center;
+    position: fixed; /* Fica fixo mesmo com rolagem da página */
+    z-index: 10; /* Fica na frente de tudo, menos do modal em si */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Preto com 60% de transparência */
+    /* Animação suave para o fundo aparecer */
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* A caixa do modal */
+.modal {
+    background-color: #3a3a3a;
+    margin: 5vh auto; /* 10% do topo e centralizado horizontalmente */
+    padding: 0;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    /* Animação para o modal "cair" na tela */
+    animation: slideDown 0.4s ease-in-out;
+}
+
+.modal-header {
+    padding: 15px 20px;
+    background-color: #4f4f4f;
+    color: #ff8c00;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #1e1e1e;
+    border-radius: 8px 8px 0 0;
+}
+
+.modal-header h2 {
+    margin: 0;
+}
+
+.botao-fechar-modal {
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.botao-fechar-modal:hover {
+    color: white;
+}
+
+.modal-body {
+    padding: 20px;
+    max-height: 70vh; /* Altura máxima de 70% da tela */
+    overflow-y: auto; /* Adiciona scroll vertical se precisar */
+}
+
+.modal-footer {
+    padding: 15px 20px;
+    text-align: right;
+    background-color: #4f4f4f;
+    border-top: 1px solid #1e1e1e;
+    border-radius: 0 0 8px 8px;
+}
+
+.botao-salvar {
+    background-color: #ff8c00;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.botao-salvar:hover {
+    background-color: #e67e00;
+}
+
+/* Estilo para os campos do formulário que vamos criar */
+.grupo-form {
+    margin-bottom: 15px;
+}
+
+.grupo-form label {
+    display: block;
+    margin-bottom: 5px;
+    color: #f0f0f0;
+}
+
+.grupo-form input {
+    width: 100%;
+    padding: 10px;
+    background-color: #2c2c2c;
+    border: 1px solid #888;
+    border-radius: 4px;
+    color: white;
+    box-sizing: border-box; /* Garante que o padding não aumente a largura */
+}
+
+/* Animações que usamos */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+/* Estilo para a etiqueta de tipo que adicionamos */
+.item-tipo {
+    background-color: #ff8c00;
+    color: white;
+    padding: 2px 8px;
+    font-size: 12px;
+    border-radius: 10px;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    text-transform: capitalize;
+}
+
+.item {
+    position: relative; /* Necessário para o .item-tipo funcionar */
+}
+.botao-deletar {
+    top: 50%;
+    right: 10px;
+    background: #e74c3c; /* Vermelho perigo */
+    color: white;
+    border: none;
+    border-radius: 50%; /* Deixa ele redondinho */
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: center;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.6s, transform 1.0s;
+}
+
+.botao-deletar:hover {
+    opacity: 1;
+    transform: scale(1.4); /* Efeito de crescer um pouco */
+}
+.modal-confirmacao {
+    background-color: #3a3a3a;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    /* Usamos a mesma animação de antes */
+    animation: slideDown 0.4s ease-in-out;
+}
+
+.modal-confirmacao p {
+    font-size: 18px;
+    margin: 0 0 25px 0;
+}
+
+.botoes-confirmacao button {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0 10px;
+    transition: transform 0.2s ease;
+}
+
+.botoes-confirmacao button:hover {
+    transform: scale(1.05);
+}
+
+.botao-confirmar {
+    background-color: #e74c3c; /* Vermelho */
+    color: white;
+}
+
+.botao-cancelar {
+    background-color: #5f6769;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.2s;
+}
+
+.botao-cancelar:hover {
+    background-color: #71797b;
+}
+.item-saindo {
+    opacity: 0;
+    transform: scale(0.8) translateX(-50px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.item-botoes {
+    position: absolute;
+    top: 35px;
+    right: 10px;
+    display: flex;
+    gap: 10px; /* Espaço entre os botões */
+}
+
+.botao-editar, .botao-deletar {
+    background: #5f6769;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    font-size: 14px;
+    line-height: 24px;
+    text-align: center;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: all 0.2s;
+    padding: 0;
+}
+
+.botao-deletar {
+    background: #e74c3c;
+}
+
+.botao-editar:hover, .botao-deletar:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+/* No arquivo: public/estilo.css */
+.detalhe-viagem {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    margin-top: 8px;
+    font-size: 14px;
+    color: #ccc;
+}
+/* ======== ESTILO PARA DEIXAR O SELECT BONITO ======== */
+.select-estilizado {
+    width: 100%;
+    padding: 10px;
+    background-color: #2c2c2c;
+    border: 1px solid #888;
+    border-radius: 4px;
+    color: white;
+    box-sizing: border-box;
+    font-size: 16px; /* Garante o mesmo tamanho de fonte dos inputs */
+    cursor: pointer;
+
+    /* Remove a aparência padrão do sistema operacional */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+
+    /* Adiciona uma seta personalizada (um SVG codificado) */
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23CCCCCC%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.4-12.8z%22%2F%3E%3C%2Fsvg%3E');
+    background-repeat: no-repeat;
+    background-position: right 10px top 50%;
+    background-size: 12px auto;
+}
+.layout-veiculo {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #2c2c2c;
+    border: 1px dashed #5f6769;
+    border-radius: 8px;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.eixo {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #4f4f4f;
+    background-color: #3a3a3a;
+}
+
+.slot-pneu {
+    width: 80px;
+    height: 120px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.slot-pneu.slot-vazio {
+    border-style: dashed;
+}
+.slot-pneu.slot-vazio:hover {
+    background-color: #4f4f4f;
+    border-color: #ff8c00;
+}
+
+.slot-pneu.slot-ocupado {
+    background-color: #27ae60; /* Verde */
+    border-color: #2ecc71;
+    color: white;
+}
+.slot-pneu.slot-ocupado:hover {
+    transform: scale(1.05);
+}
+
+.slot-pneu .posicao {
+    font-weight: bold;
+    font-size: 12px;
+}
+.slot-pneu .pneu-info {
+    font-size: 11px;
+    text-align: center;
+    margin-top: 5px;
+}
+#listaPneusEstoque .item-arsenal {
+    padding: 10px;
+    border: 1px solid #4f4f4f;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+#listaPneusEstoque .item-arsenal:hover {
+    background-color: #5f6769;
+    border-color: #ff8c00;
+}
+
+.item-arsenal h4 {
+    margin: 0 0 5px 0;
+    color: #ff8c00;
+}
+
+.item-arsenal p {
+    margin: 0;
+    font-size: 14px;
+    color: #ccc;
+}
+/* ======== ESTILO DA BARRA DE BUSCA ======== */
+.busca-container {
+    max-width: 800px;
+    margin: 0 auto 20px auto; /* Centraliza e adiciona espaço embaixo */
+}
+
+#campoBusca {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 16px;
+    background-color: #2c2c2c;
+    border: 1px solid #888;
+    border-radius: 5px;
+    color: white;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#campoBusca:focus {
+    outline: none;
+    border-color: #ff8c00;
+    box-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
+}
+
+#campoBusca::placeholder {
+    color: #888;
+}
+.tag-recapado {
+    background-color: #f1c40f; /* Amarelo */
+    color: #333;
+    font-size: 9px;
+    font-weight: bold;
+    padding: 2px 5px;
+    border-radius: 3px;
+    position: absolute;
+    top: 5px;
+    left: 5px;
+}
+.slot-pneu { 
+    position: relative;
+ } /* Garante que a tag fique dentro */
+
+.abas-pneus { 
+    display: flex;
+    gap: 20px;
+}
+
+.aba {
+    flex: 1; background-color: #3a3a3a;
+     padding: 15px;
+      border-radius: 8px;
+}
+
+.aba h3 { 
+    margin-top: 0; border-bottom: 1px solid #5f6769;
+    padding-bottom: 10px;
+}
+
+.lista-qg .item-qg { 
+    background-color: #4f4f4f;
+    padding: 10px; border-radius: 4px;
+    margin-bottom: 8px; font-size: 14px;
+}
+
+.detalhe-item-qg { 
+    font-size: 12px; color: #ccc;
+    margin-top: 5px;
+    border-top: 1px solid #5f6769;
+    padding-top: 5px;
+}
+
+.botao-acao-qg { 
+    padding: 5px 10px; font-size: 12px;
+    float: right; 
+}
+
+.item-qg {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.address-results {
+    border: 1px solid #5f6769;
+    max-height: 150px;
+    overflow-y: auto;
+    background-color: #4f4f4f;
+}
+.address-results li {
+    list-style: none;
+    padding: 8px;
+    cursor: pointer;
+    border-bottom: 1px solid #5f6769;
+}
+.address-results li:hover {
+    background-color: #5f6769;
+}
+/* ======== ESTILO DAS TAGS DE TIPO DE LOCAL ======== */
+.tag-local {
+    font-size: 10px;
+    font-weight: bold;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 10px;
+    margin-left: 10px;
+    vertical-align: middle; /* Alinha a tag com o texto do nome */
+}
+
+/* Cor para cada tipo */
+.tag-local.embarque {
+    background-color: #2980b9; /* Azul */
+}
+
+.tag-local.descarga {
+    background-color: #c0392b; /* Vermelho */
+}
+
+.tag-local.ambos {
+    background-color: #8e44ad; /* Roxo */
+}
+.botao-finalizar-viagem {
+    border-radius: 5px !important; /* Retangular, não redondo */
+    width: auto !important;
+    height: auto !important;
+    padding: 5px 10px !important;
+    font-size: 12px !important;
+}
+.relatorio-card {
+    background-color: #3a3a3a;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 5px solid #4f4f4f;
+    transition: all 0.3s ease;
+}
+
+.relatorio-card.ativo {
+    border-left-color: #ff8c00;
+}
+
+.card-header {
+    padding: 15px 20px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header h3 {
+    margin: 0;
+    color: #f0f0f0;
+}
+
+.card-resumo {
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+    color: #ccc;
+}
+
+.card-detalhes {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out;
+    padding: 0 20px;
+    background-color: #2c2c2c;
+    border-radius: 8px;
+    
+}
+
+.relatorio-card.ativo .card-detalhes {
+    max-height: 1000px; /* Altura máxima para a animação */
+    padding: 20px;
+    border-top: 1px solid #4f4f4f;
+}
+.painel-filtros{
+    margin-bottom: 1rem;
+}
+.card-detalhes h4 {
+    color: #ff8c00;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #4f4f4f;
+    padding-bottom: 5px;
+}
+
+.card-detalhes p {
+    font-size: 14px;
+    color: #ccc;
+    margin: 5px 0 15px 0;
+}
+
+.card-detalhes ul {
+    list-style: none;
+    padding: 0;
+    font-size: 13px;
+}
+
+.card-detalhes li {
+    padding: 5px 0;
+    border-bottom: 1px solid #3a3a3a;
+}
+
+.tabela-detalhes {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.tabela-detalhes th,
+.tabela-detalhes td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #4f4f4f;
+}
+
+.tabela-detalhes th {
+    color: #ccc;
+}
+.info-display {
+    background-color: #2c2c2c;
+    color: #ff8c00;
+    padding: 10px;
+    border-radius: 4px;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+.item-viagem .card-header {
+    cursor: pointer;
+}
+.item-viagem .card-detalhes {
+    max-height: 0;
+    overflow: hidden;
+    transition: all 1.4s;
+    background-color: #2c2c2c;
+}
+.item-viagem.ativo .card-detalhes {
+    max-height: 1000px;
+    padding: 15px;
+    border-top: 1px solid #4f4f4f;
+}
+.viagem-grid-detalhes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 5px 15px; /* Espaço vertical e horizontal */
+    margin-top: 10px;
+    font-size: 13px;
+    color: #ccc;
+}
+.viagem-grid-detalhes span strong {
+    color: #aaa;
+}
+.viagem-resumo-detalhes {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #ccc;
+}
+.dossie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+.dossie-secao h4 {
+    color: #ff8c00;
+    margin-top: 0;
+    border-bottom: 1px solid #4f4f4f;
+    padding-bottom: 5px;
+}
+.dossie-secao p {
+    font-size: 14px;
+    margin: 8px 0;
+}
+.dossie-secao p strong {
+    color: #ccc;
+}
+.kpi-lucro {
+    font-size: 1.1em !important;
+    background-color: #27ae60;
+    color: white !important;
+    padding: 5px;
+    border-radius: 4px;
+    text-align: center;
+}

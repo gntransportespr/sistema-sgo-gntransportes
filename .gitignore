@@ -1,0 +1,5 @@
+# Dependências do Node.js (milhares de arquivos que o 'npm install' já baixa)
+node_modules
+
+# Nosso banco de dados (a gente só salva a 'planta', não a 'base' em si)
+banco_de_dados.db
